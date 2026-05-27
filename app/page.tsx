@@ -42,6 +42,17 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Embed Code Widget */}
+          <section>
+             <h2 className="text-xl font-bold text-gray-100 mb-3 tracking-wider">嵌入代码</h2>
+             <div className="bg-[#050505] border border-teal-900 p-2 text-[10px] font-mono text-teal-400 break-all whitespace-pre-wrap">
+               {`[[html]]\n<iframe src="https://ais-pre-xrrp4ie3o2hz2mstygngbd-226597597953.asia-east1.run.app/embed/chat" width="100%" height="350" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="no"></iframe>\n[[/html]]`}
+             </div>
+             <div className="text-[10px] text-zinc-500 mt-1">
+               注意：上述嵌入代码已更新为您分享公开状态后的正确公网链接（ais-pre开头）。请将此代码复制到您的 Wikidot。
+             </div>
+          </section>
+
           {/* Toolbox / Search */}
           <section>
             <h2 className="text-xl font-bold text-gray-100 mb-3 tracking-wider">工具箱</h2>
