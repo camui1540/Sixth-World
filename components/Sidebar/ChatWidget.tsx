@@ -96,8 +96,8 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="h-80 flex flex-col bg-[#0a0a0a] border border-cyan-900 overflow-hidden font-mono text-[11px]">
-      <div className="bg-cyan-950 border-b border-cyan-900 text-cyan-400 p-1 flex justify-between items-center text-[10px]">
+    <div className="h-80 flex flex-col bg-[#0a0a0a] border border-teal-900 overflow-hidden font-mono text-[11px]">
+      <div className="bg-teal-950 border-b border-teal-900 text-teal-400 p-1 flex justify-between items-center text-[10px]">
         <span>:: LIVE LINK ::</span>
         {isConnected ? (
           <span className="text-emerald-400">● ONLINE</span>
@@ -106,29 +106,46 @@ export default function ChatWidget() {
         )}
       </div>
       
-      <div className="flex-1 overflow-y-auto p-2 space-y-2 scrollbar-thin scrollbar-thumb-cyan-900 scrollbar-track-black">
+      <div className="flex-1 overflow-y-auto p-2 space-y-2 scrollbar-thin scrollbar-thumb-teal-900 scrollbar-track-black">
         {messages.length === 0 ? (
           <div className="text-zinc-600 italic text-center mt-4">Empty channel...</div>
         ) : (
-          messages.map((msg) => (
-            <div key={msg.id} className="break-words leading-tight">
-              <span className="text-zinc-500">[{format(new Date(msg.created_at), 'HH:mm')}]</span>{' '}
-              <span className="text-cyan-600 font-bold hover:underline cursor-pointer">{msg.username}:</span>{' '}
-              <span className="text-gray-300">{msg.content}</span>
-            </div>
-          ))
+          (() => {
+            let lastDateStr = '';
+            return messages.map((msg) => {
+              const dateObj = new Date(msg.created_at);
+              const dateStr = format(dateObj, 'yyyy-MM-dd');
+              const showDate = dateStr !== lastDateStr;
+              lastDateStr = dateStr;
+
+              return (
+                <div key={msg.id} className="break-words leading-tight">
+                  {showDate && (
+                    <div className="text-center text-teal-700 font-bold my-2 pt-2 border-t border-teal-900/50">
+                      {dateStr}
+                    </div>
+                  )}
+                  <div className="mb-1">
+                    <span className="text-zinc-500">[{format(dateObj, 'HH:mm')}]</span>{' '}
+                    <span className="text-teal-500 font-bold hover:underline cursor-pointer">{msg.username}:</span>{' '}
+                    <span className="text-gray-300">{msg.content}</span>
+                  </div>
+                </div>
+              );
+            });
+          })()
         )}
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="p-2 border-t border-cyan-900 bg-[#050505]">
+      <div className="p-2 border-t border-teal-900 bg-[#050505]">
         <div className="flex items-center space-x-2 mb-2">
           <label className="text-zinc-500 uppercase">ID: </label>
           <input 
             type="text" 
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="bg-transparent border-b border-cyan-900 text-cyan-400 w-full focus:outline-none focus:border-cyan-500 py-0.5"
+            className="bg-transparent border-b border-teal-900 text-teal-400 w-full focus:outline-none focus:border-teal-500 py-0.5"
             maxLength={16}
           />
         </div>
@@ -138,13 +155,13 @@ export default function ChatWidget() {
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Type message..."
-            className="flex-1 bg-black border border-cyan-900 text-gray-300 px-2 py-1 focus:outline-none focus:border-cyan-500 focus:bg-[#111]"
+            className="flex-1 bg-black border border-teal-900 text-gray-300 px-2 py-1 focus:outline-none focus:border-teal-500 focus:bg-[#111]"
             maxLength={255}
           />
           <button 
             type="submit" 
             disabled={!newMessage.trim()}
-            className="bg-cyan-900 text-cyan-100 px-3 hover:bg-cyan-700 disabled:opacity-50 transition-colors flex items-center justify-center"
+            className="bg-teal-900 text-teal-100 px-3 hover:bg-teal-700 disabled:opacity-50 transition-colors flex items-center justify-center"
           >
             <Send className="w-3 h-3" />
           </button>

@@ -16,8 +16,8 @@ export default function SearchWidget() {
   };
 
   return (
-    <div className="border border-red-900 bg-[#110000] p-3 w-full group focus-within:border-cyan-500 focus-within:bg-[#001111] transition-colors relative">
-      <div className="absolute -top-2 left-2 text-[10px] text-red-500 bg-black px-1 group-focus-within:text-cyan-500 font-mono transition-colors">
+    <div className="border border-red-900 bg-[#110000] p-3 w-full group focus-within:border-teal-500 focus-within:bg-[#001111] transition-colors relative">
+      <div className="absolute -top-2 left-2 text-[10px] text-red-500 bg-black px-1 group-focus-within:text-teal-500 font-mono transition-colors">
         SYS.SEARCH
       </div>
       
@@ -27,11 +27,11 @@ export default function SearchWidget() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="SEARCH FORUM..."
-          className="w-full bg-transparent text-red-400 placeholder-red-900 text-xs font-mono border-b border-red-900 focus:outline-none focus:border-cyan-500 focus:text-cyan-400 group-focus-within:placeholder-cyan-900 py-1"
+          className="w-full bg-transparent text-red-400 placeholder-red-900 text-xs font-mono border-b border-red-900 focus:outline-none focus:border-teal-500 focus:text-teal-400 group-focus-within:placeholder-teal-900 py-1"
         />
         <button 
           type="submit" 
-          className="absolute right-0 top-1 text-red-500 hover:text-red-300 group-focus-within:text-cyan-500 group-focus-within:hover:text-cyan-300 transition-colors"
+          className="absolute right-0 top-1 text-red-500 hover:text-red-300 group-focus-within:text-teal-500 group-focus-within:hover:text-teal-300 transition-colors"
         >
           <Search className="w-4 h-4" />
         </button>
