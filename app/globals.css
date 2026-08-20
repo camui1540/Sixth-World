@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/* Custom Scrollbar for Chat Widget and other elements */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #000000;
+  border-left: 1px solid #134e4a; /* teal-900 */
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #134e4a; /* teal-900 */
+  border-radius: 0px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0f766e; /* teal-700 */
+}
+/* Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #134e4a #000000;
+}

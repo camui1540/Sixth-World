@@ -106,7 +106,7 @@ export default function ChatWidget() {
         )}
       </div>
       
-      <div ref={containerRef} className="flex-1 overflow-y-auto p-2 space-y-2 scrollbar-thin scrollbar-thumb-teal-900 scrollbar-track-black">
+      <div ref={containerRef} className="flex-1 overflow-y-auto p-2 space-y-2 custom-scrollbar">
         {messages.length === 0 ? (
           <div className="text-zinc-600 italic text-center mt-4">Empty channel...</div>
         ) : (
