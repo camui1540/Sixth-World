@@ -17,7 +17,7 @@ export default function ChatWidget() {
   const [newMessage, setNewMessage] = useState('');
   const [username, setUsername] = useState('');
   const [isConnected, setIsConnected] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   // Check if credentials exist
   const hasCredentials = process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -49,8 +49,8 @@ export default function ChatWidget() {
 
   useEffect(() => {
     // Scroll to bottom when messages update
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
     }
   }, [messages]);
 
@@ -106,7 +106,7 @@ export default function ChatWidget() {
         )}
       </div>
       
-      <div className="flex-1 overflow-y-auto p-2 space-y-2 scrollbar-thin scrollbar-thumb-teal-900 scrollbar-track-black">
+      <div ref={containerRef} className="flex-1 overflow-y-auto p-2 space-y-2 scrollbar-thin scrollbar-thumb-teal-900 scrollbar-track-black">
         {messages.length === 0 ? (
           <div className="text-zinc-600 italic text-center mt-4">Empty channel...</div>
         ) : (
@@ -135,7 +135,6 @@ export default function ChatWidget() {
             });
           })()
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       <div className="p-2 border-t border-teal-900 bg-[#050505]">
